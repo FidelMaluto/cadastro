@@ -12,6 +12,20 @@ export const getUsers = async (req, res) =>{
     })
 }
 
+// Listar apenas um usuário
+export const getOneUser = async (req, res) =>{
+    const { id } = req.params;
+
+    db.query('SELECT * FROM usuarios WHERE id = ?', [ id ], (err, data) =>{
+        if(err){
+            console.log('Erro ao pegar usuário.', err);
+            return res.status(500).json({message: "Erro no servidor"});
+        } else {
+            return res.status(200).json(data)
+        }
+    })
+}
+
 //Cadastrar novo usuário
 export const postUser = async (req, res) =>{
     const { PrimeiroNome, UltimoNome, Email, Numero } = req.body;

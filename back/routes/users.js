@@ -1,9 +1,11 @@
 import express from 'express';
-import { getUsers, postUser, putUser, deleteUser, login } from "../controllers/user.js";
+import { getUsers, postUser, putUser, deleteUser, login, getOneUser } from "../controllers/user.js";
 
 const Route = express.Router();
 
 Route.get('/usuarios', getUsers);
+
+Route.get('/usuario/:id', getOneUser)
 
 Route.post('/usuario', postUser);
 
